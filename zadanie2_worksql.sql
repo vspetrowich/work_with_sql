@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS genreis (
 CREATE TABLE IF NOT EXISTS albums (
 	album_id SERIAL PRIMARY KEY NOT NULL,
 	album_name VARCHAR(60),
- 	album_year INTEGER
+ 	album_year DECIMAL(4,0)
 );
 
 CREATE TABLE IF NOT EXISTS singer_direction (
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS singer_direction (
 CREATE TABLE IF NOT EXISTS songs (
 	song_id SERIAL PRIMARY KEY NOT NULL,
 	song_name VARCHAR(60),
-	song_time INTEGER,
+	song_time DECIMAL(3,0),
 	executor_id INTEGER REFERENCES executors(executor_id),
  	genre_id INTEGER REFERENCES genreis(genre_id),
 	album_id INTEGER REFERENCES albums(album_id)
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS songs (
 CREATE TABLE IF NOT EXISTS collections (
 	collection_id SERIAL PRIMARY KEY NOT NULL,
 	collection_name VARCHAR(60),
- 	collection_year INTEGER
+ 	collection_year DECIMAL(4,0)
 );
 
 CREATE TABLE IF NOT EXISTS song_collections (
@@ -51,3 +51,8 @@ CREATE TABLE IF NOT EXISTS song_collections (
  	song_id INTEGER REFERENCES songs(song_id)
 );
 
+CREATE TABLE IF NOT EXISTS authors_album (
+	autor_alb_id SERIAL PRIMARY KEY NOT NULL,
+	album_id INTEGER REFERENCES albums(album_id),
+ 	executor_id INTEGER REFERENCES executors(executor_id)
+);
