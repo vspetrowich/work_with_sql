@@ -1,0 +1,53 @@
+--Заранее создаём Базу Данных
+
+CREATEDB -U postgres meloman
+--вводим пароль
+
+--проверяем подключение:
+psql -U postgres -d meloman
+
+-- теперь создаём таблицы нашей БД
+
+CREATE TABLE IF NOT EXISTS executors (
+	executor_id SERIAL PRIMARY KEY NOT NULL,
+	executor_name VARCHAR(60) 	
+);
+
+CREATE TABLE IF NOT EXISTS genreis (
+	genre_id SERIAL PRIMARY KEY NOT NULL,
+	genre_name VARCHAR(30) 	
+);
+
+CREATE TABLE IF NOT EXISTS albums (
+	album_id SERIAL PRIMARY KEY NOT NULL,
+	album_name VARCHAR(60),
+ 	album_year INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS singer_direction (
+	sd_id SERIAL PRIMARY KEY NOT NULL,
+	executor_id INTEGER REFERENCES executors(executor_id),
+ 	genre_id INTEGER REFERENCES genreis(genre_id)
+);
+
+CREATE TABLE IF NOT EXISTS songs (
+	song_id SERIAL PRIMARY KEY NOT NULL,
+	song_name VARCHAR(60),
+	song_time INTEGER,
+	executor_id INTEGER REFERENCES executors(executor_id),
+ 	genre_id INTEGER REFERENCES genreis(genre_id),
+	album_id INTEGER REFERENCES albums(album_id)
+);
+
+CREATE TABLE IF NOT EXISTS collections (
+	collection_id SERIAL PRIMARY KEY NOT NULL,
+	collection_name VARCHAR(60),
+ 	collection_year INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS song_collections (
+	song_col_id SERIAL PRIMARY KEY NOT NULL,
+	collection_id INTEGER REFERENCES collections(collection_id),
+ 	song_id INTEGER REFERENCES songs(song_id)
+);
+
