@@ -15,12 +15,13 @@ LEFT JOIN songs s ON a.album_id = s.album_id
 GROUP BY album_name, album_year
 order by album_year
 
-SELECT distinct executor_name FROM executors e
+select executor_name from executors where executor_id not IN
+(SELECT distinct e.executor_id FROM executors e
 INNER JOIN authors_album aa ON e.executor_id = aa.executor_id
 INNER JOIN albums a ON aa.album_id = a.album_id
-where not a.album_year in (2020)
+where a.album_year in (2020)
 GROUP BY e.executor_id, a.album_id
-order by executor_name
+order by executor_id)
 
 
 SELECT collection_name FROM collections c
