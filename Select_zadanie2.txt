@@ -1,6 +1,10 @@
 SELECT song_name, song_time FROM songs
 	ORDER BY song_time DESC
 	LIMIT 1
+--или
+
+SELECT song_name, song_time FROM songs s
+where s.song_time in (select MAX(song_time) FROM songs)
 
 SELECT song_name, song_time FROM songs
 	WHERE song_time >= 210
