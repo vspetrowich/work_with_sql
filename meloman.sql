@@ -406,6 +406,11 @@ SELECT 'Повело',(SELECT EXTRACT(EPOCH FROM INTERVAL '00:02:52') AS sec), 7
     SELECT 1 FROM songs WHERE song_name = 'Повело' AND song_time = (SELECT EXTRACT(EPOCH FROM INTERVAL '00:02:52') AS sec) AND album_id = 7 
 );
 
+INSERT INTO songs (song_name, song_time, album_id)
+SELECT 'Myself',(SELECT EXTRACT(EPOCH FROM INTERVAL '00:03:13') AS sec), 3  WHERE NOT EXISTS (
+    SELECT 1 FROM songs WHERE song_name = 'Myself' AND song_time = (SELECT EXTRACT(EPOCH FROM INTERVAL '00:03:13') AS sec) AND album_id = 3
+);
+
 --исполнители треков
 
 INSERT INTO executors_song (song_id, executor_id)
@@ -563,142 +568,11 @@ SELECT 27, 2 WHERE NOT EXISTS (
     SELECT 1 FROM executors_song WHERE song_id = 27 AND executor_id = 2
 );
 
--- треки по жанрам
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 1, 4 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 1 AND genre_id = 4
+INSERT INTO executors_song (song_id, executor_id)
+	SELECT 28, 5 WHERE NOT EXISTS (
+    SELECT 1 FROM executors_song WHERE song_id = 28 AND executor_id = 5
 );
 
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 2, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 2 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 3, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 3 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 4, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 4 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 5, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 5 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 6, 4 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 6 AND genre_id = 4
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 7, 5 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 7 AND genre_id = 5
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 8, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 8 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 9, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 9 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 10, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 10 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 11, 7 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 11 AND genre_id = 7
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 12, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 12 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 13, 7 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 13 AND genre_id = 7
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 14, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 14 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 15, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 15 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 16, 4 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 16 AND genre_id = 4
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 17, 6 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 17 AND genre_id = 6
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 18, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 18 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 19, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 19 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 20, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 20 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 21, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 21 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 22, 2 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 22 AND genre_id = 2
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 23, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 23 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 24, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 24 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 25, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 25 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 26, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 26 AND genre_id = 1
-);
-
-INSERT INTO genre_songs (song_id, genre_id)
-SELECT 27, 1 WHERE NOT EXISTS (
-    SELECT 1 FROM genre_songs WHERE song_id = 27 AND genre_id = 1
-);
 
 -- добавляем сборники песен
 

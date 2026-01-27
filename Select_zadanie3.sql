@@ -2,15 +2,11 @@ SELECT genre_name, COUNT(s.genre_id) FROM genreis g
 LEFT JOIN singer_direction s ON g.genre_id = s.genre_id
 group by genre_name
 
--- 2019 Альбомов нет поставлю 2020-2021
+SELECT COUNT(song_id) FROM songs s
+LEFT JOIN albums a ON s.album_id = a.album_id
+WHERE a.album_year BETWEEN 2019 AND 2020
 
-SELECT album_name, album_year, COUNT(s.album_id) FROM albums a
-LEFT JOIN songs s ON a.album_id = s.album_id
-WHERE album_year>2019 AND album_year<2022
-GROUP BY album_name, album_year
-order by album_year
-
-SELECT album_name, album_year, COUNT(s.album_id), AVG(s.song_time) FROM albums a
+SELECT album_name, AVG(s.song_time) FROM albums a
 LEFT JOIN songs s ON a.album_id = s.album_id
 GROUP BY album_name, album_year
 order by album_year
