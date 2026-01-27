@@ -23,4 +23,4 @@ WHERE (SELECT string_to_array(lower(song_name), ' ')) && ARRAY['мой', 'my']
 --или второй способ
 
 SELECT song_name FROM songs                        
-WHERE (SELECT lower(song_name)) ~ '^мой |^my '
+WHERE (SELECT lower(song_name)) ~ '^мой |^my | my | мой | my| мой'

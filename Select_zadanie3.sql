@@ -23,8 +23,21 @@ order by executor_id)
 SELECT collection_name FROM collections c
 INNER JOIN song_collections sc ON c.collection_id = sc.collection_id
 INNER JOIN songs s ON sc.song_id = s.song_id
-INNER JOIN executors_song es ON s.song_id = es.song_id
-INNER JOIN executors e ON es.executor_id = e.executor_id
+INNER JOIN albums a ON s.album_id = a.album_id
+INNER JOIN authors_album aa ON a.album_id = aa.album_id
+INNER JOIN executors e ON aa.executor_id = e.executor_id
+where  executor_name = 'Zivert'
+GROUP BY c.collection_id
+order by collection_name
+
+-- Если делать запрос вот так то он покажет все сборники, хотя по факту в сборнике присутствует не NILETTO, а Zivert и это их совместный альбом))
+
+SELECT collection_name FROM collections c
+INNER JOIN song_collections sc ON c.collection_id = sc.collection_id
+INNER JOIN songs s ON sc.song_id = s.song_id
+INNER JOIN albums a ON s.album_id = a.album_id
+INNER JOIN authors_album aa ON a.album_id = aa.album_id
+INNER JOIN executors e ON aa.executor_id = e.executor_id
 where  executor_name = 'NILETTO'
 GROUP BY c.collection_id
 order by collection_name

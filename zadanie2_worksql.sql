@@ -38,13 +38,6 @@ CREATE TABLE IF NOT EXISTS songs (
 );
 
 
-CREATE TABLE IF NOT EXISTS executors_song (
-	exec_song_id SERIAL PRIMARY KEY NOT NULL,
-	song_id INTEGER REFERENCES songs(song_id),
-	executor_id INTEGER REFERENCES executors(executor_id)
- 	
-);
-
 CREATE TABLE IF NOT EXISTS collections (
 	collection_id SERIAL PRIMARY KEY NOT NULL,
 	collection_name VARCHAR(60),
